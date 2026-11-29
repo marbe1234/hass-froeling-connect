@@ -80,7 +80,8 @@ class FroelingConnectSensor(
         )
 
         if parameter.parameter_type == "NumValueObject":
-            self._attr_suggested_display_precision = 0
+            # Tonnes (fuel stock/consumption) are fractional; 0 digits would show 0.18 t as "0".
+            self._attr_suggested_display_precision = 2 if parameter.unit == "t" else 0
             if parameter.unit in device_class_unit_mapping:
                 cls, unit = device_class_unit_mapping[parameter.unit]
                 self._attr_device_class = cls

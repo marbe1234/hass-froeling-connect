@@ -1,0 +1,336 @@
+{
+  "componentType": "DifferenceControl",
+  "defaultName": "Differenzregler",
+  "displayName": "",
+  "displayType": "DifferenceControl",
+  "id": 105,
+  "topView": [
+    {
+      "displayText": "",
+      "name": "generalView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "defaultValue": "Differenzregler",
+          "displayText": "Komponenten-Name",
+          "editable": true,
+          "id": "componentName",
+          "maxLength": 25,
+          "minLength": 0,
+          "name": "componentName",
+          "type": "TextValue",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "infoView",
+      "valueListEmpty": true,
+      "valueItems": []
+    },
+    {
+      "displayText": "",
+      "name": "configView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Freigegeben bis:",
+          "displayValue": "00:00",
+          "editable": false,
+          "name": "timeInformation",
+          "type": "StringValue",
+          "value": "00:00"
+        },
+        {
+          "decimal": 1,
+          "defaultValue": 10.0,
+          "displayText": "Minimaltemperatur der Wärmequelle",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "minTemperatureFeederDegC",
+          "max": 90.0,
+          "min": 1.0,
+          "name": "minTemperatureFeederDegC",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 45.0
+        },
+        {
+          "decimal": 1,
+          "defaultValue": 130.0,
+          "displayText": "Maximale Temperatur der Wärmesenke",
+          "displayUnit": "°C",
+          "editable": true,
+          "id": "maxTemperatureReferenceDegC",
+          "max": 130.0,
+          "min": 10.0,
+          "name": "maxTemperatureReferenceDegC",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 90.0
+        },
+        {
+          "displayText": "Betriebsart",
+          "editable": true,
+          "id": "operatingMode",
+          "name": "operatingMode",
+          "possibleValues": [
+            {
+              "value": 0,
+              "displayValue": "Aus",
+              "selectable": true
+            },
+            {
+              "value": 1,
+              "displayValue": "Ein",
+              "selectable": true
+            },
+            {
+              "value": 2,
+              "displayValue": "Automatik",
+              "selectable": true
+            }
+          ],
+          "type": "StringListValue",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "timeScheduleView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Zeitfenster für den Automatik-Betrieb",
+          "editable": true,
+          "id": "timeScheduleAutomaticReleaseTimeSchedule",
+          "name": "timeScheduleAutomaticReleaseTimeSchedule",
+          "type": "TimeScheduleValue",
+          "value": {
+            "timeFrames": [
+              {
+                "startTime": {
+                  "weekday": 1,
+                  "hour": 8,
+                  "min": 0
+                },
+                "endTime": {
+                  "weekday": 1,
+                  "hour": 18,
+                  "min": 0
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "pictureView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Sollansteuerung",
+          "displayUnit": "%",
+          "editable": false,
+          "id": "pumpFlowSetpointEffective",
+          "name": "pumpFlowSetpointEffective",
+          "stepWidth": 1.0,
+          "type": "IntValue",
+          "unitId": 20529,
+          "value": 60
+        },
+        {
+          "displayText": "Ist Komponente aktiv",
+          "editable": false,
+          "id": "pumpIsComponentActive",
+          "name": "pumpIsComponentActive",
+          "type": "BooleanValue",
+          "value": false
+        },
+        {
+          "decimal": 0,
+          "displayText": "Temperatur der Wärmequelle",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "actualFeederTempDegC",
+          "name": "actualFeederTempDegC",
+          "stepWidth": 1.0,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 55.0
+        },
+        {
+          "decimal": 0,
+          "displayText": "Temperatur der Wärmesenke",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "actualReferenceTempDegC",
+          "name": "actualReferenceTempDegC",
+          "stepWidth": 1.0,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 38.0
+        }
+      ]
+    }
+  ],
+  "listView": [
+    {
+      "displayText": "Zustand",
+      "name": "stateView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Sollansteuerung",
+          "displayUnit": "%",
+          "editable": false,
+          "id": "pumpFlowSetpointEffective",
+          "name": "pumpFlowSetpointEffective",
+          "stepWidth": 1.0,
+          "type": "IntValue",
+          "unitId": 20529,
+          "value": 60
+        },
+        {
+          "decimal": 0,
+          "displayText": "Temperatur der Wärmequelle",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "actualFeederTempDegC",
+          "name": "actualFeederTempDegC",
+          "stepWidth": 1.0,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 55.0
+        },
+        {
+          "decimal": 0,
+          "displayText": "Temperatur der Wärmesenke",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "actualReferenceTempDegC",
+          "name": "actualReferenceTempDegC",
+          "stepWidth": 1.0,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 38.0
+        }
+      ]
+    },
+    {
+      "displayText": "Einstellungen",
+      "name": "setupView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "decimal": 1,
+          "defaultValue": 10.0,
+          "displayText": "Minimaltemperatur der Wärmequelle",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "minTemperatureFeederDegC",
+          "max": 90.0,
+          "min": 1.0,
+          "name": "minTemperatureFeederDegC",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 45.0
+        },
+        {
+          "decimal": 1,
+          "defaultValue": 130.0,
+          "displayText": "Maximale Temperatur der Wärmesenke",
+          "displayUnit": "°C",
+          "editable": true,
+          "id": "maxTemperatureReferenceDegC",
+          "max": 130.0,
+          "min": 10.0,
+          "name": "maxTemperatureReferenceDegC",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 90.0
+        }
+      ]
+    }
+  ],
+  "valueItems": {},
+  "additionalView": {
+    "displayText": "",
+    "name": "additionalView",
+    "valueListEmpty": true,
+    "valueItems": {},
+    "timeInformation": {
+      "displayText": "",
+      "name": "timeInformation",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Information zum aktuellen Zustand des Differenzreglers",
+          "editable": false,
+          "id": "differentialControllerInformation",
+          "name": "differentialControllerInformation",
+          "possibleValues": [
+            {
+              "value": 0,
+              "displayValue": "Freigegeben bis:",
+              "selectable": false
+            },
+            {
+              "value": 1,
+              "displayValue": "Gesperrt bis:",
+              "selectable": false
+            },
+            {
+              "value": 2,
+              "displayValue": "Dauerbetrieb EIN",
+              "selectable": false
+            },
+            {
+              "value": 3,
+              "displayValue": "Dauerbetrieb AUS",
+              "selectable": false
+            }
+          ],
+          "type": "StringListValue",
+          "value": 0
+        },
+        {
+          "displayText": "Zeitstempel für Info Anzeige",
+          "editable": false,
+          "id": "timeInformationPointOfTime",
+          "name": "timeInformationPointOfTime",
+          "type": "PointOfTimeValue",
+          "value": {
+            "hour": 24,
+            "min": 0,
+            "weekday": 0
+          }
+        },
+        {
+          "displayText": "Anzeige von Wochentag",
+          "editable": false,
+          "id": "timeInformationShowWeekday",
+          "name": "timeInformationShowWeekday",
+          "type": "BooleanValue",
+          "value": false
+        },
+        {
+          "displayText": "Anzeige der Zeit",
+          "editable": false,
+          "id": "timeInformationShowPointOfTime",
+          "name": "timeInformationShowPointOfTime",
+          "type": "BooleanValue",
+          "value": true
+        }
+      ]
+    }
+  }
+}

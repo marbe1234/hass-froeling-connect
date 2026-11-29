@@ -1,0 +1,518 @@
+{
+  "componentType": "BufferTankSystem",
+  "defaultName": "Puffersystem",
+  "displayName": "",
+  "displayType": "BufferTankSystem",
+  "id": 103,
+  "topView": [
+    {
+      "displayText": "",
+      "name": "generalView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "defaultValue": "Puffersystem",
+          "displayText": "Komponenten-Name",
+          "editable": true,
+          "id": "componentName",
+          "maxLength": 25,
+          "minLength": 0,
+          "name": "componentName",
+          "type": "TextValue",
+          "value": ""
+        },
+        {
+          "displayText": "Pufferspeicher Typ",
+          "editable": false,
+          "id": "buffer1BufferTankType",
+          "name": "buffer1BufferTankType",
+          "possibleValues": [
+            {
+              "value": 0,
+              "displayValue": "Schichtspeicher",
+              "selectable": false
+            },
+            {
+              "value": 1,
+              "displayValue": "Solar Schichtspeicher",
+              "selectable": false
+            },
+            {
+              "value": 2,
+              "displayValue": "Solar Schichtspeicher mit zwei Register",
+              "selectable": false
+            },
+            {
+              "value": 3,
+              "displayValue": "Hygiene Schichtspeicher",
+              "selectable": false
+            },
+            {
+              "value": 4,
+              "displayValue": "Hygiene Solar Schichtspeicher",
+              "selectable": false
+            }
+          ],
+          "type": "StringListValue",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "infoView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Aktueller Zustand",
+          "editable": false,
+          "id": "actualState",
+          "name": "actualState",
+          "possibleValues": [
+            {
+              "value": 0,
+              "displayValue": "Keine Anforderung",
+              "selectable": false
+            },
+            {
+              "value": 1,
+              "displayValue": "Anforderung vorhanden",
+              "selectable": false
+            },
+            {
+              "value": 2,
+              "displayValue": "Anforderung für vollständiges Laden",
+              "selectable": false
+            }
+          ],
+          "type": "StringListValue",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "configView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Betriebsart Brauchwasser",
+          "editable": true,
+          "id": "dhwOperatingMode",
+          "name": "dhwOperatingMode",
+          "possibleValues": [
+            {
+              "value": 0,
+              "displayValue": "Aus",
+              "selectable": true
+            },
+            {
+              "value": 1,
+              "displayValue": "Automatik",
+              "selectable": true
+            },
+            {
+              "value": 2,
+              "displayValue": "Extraladen",
+              "selectable": true
+            }
+          ],
+          "type": "StringListValue",
+          "value": 1
+        },
+        {
+          "decimal": 1,
+          "defaultValue": 70.0,
+          "displayText": "Pufferspeicher Solltemperatur",
+          "displayUnit": "°C",
+          "editable": true,
+          "id": "dhwSetpointTempDegC",
+          "max": 100.0,
+          "min": 52.0,
+          "name": "dhwSetpointTempDegC",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 70.0
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "timeScheduleView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Zeitfenster Brauchwasser",
+          "editable": true,
+          "id": "dhwTimeScheduleAutomaticOperationTimeSchedule",
+          "name": "dhwTimeScheduleAutomaticOperationTimeSchedule",
+          "type": "TimeScheduleValue",
+          "value": {
+            "timeFrames": [
+              {
+                "startTime": {
+                  "weekday": 1,
+                  "hour": 8,
+                  "min": 0
+                },
+                "endTime": {
+                  "weekday": 1,
+                  "hour": 18,
+                  "min": 0
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "pictureView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "decimal": 0,
+          "displayText": "Aktuelle Isttemperatur des Erzeugers",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "mainProviderMainProviderProviderHandleProviderSinkActualTemperatureDegC",
+          "name": "mainProviderMainProviderProviderHandleProviderSinkActualTemperatureDegC",
+          "stepWidth": 1.0,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 42.0
+        },
+        {
+          "displayText": "Ladezustand Balken",
+          "editable": false,
+          "id": "stateOfChargeLoadingBar",
+          "isInvalid": false,
+          "name": "stateOfChargeLoadingBar",
+          "stepWidth": 1.0,
+          "type": "IntValue",
+          "unitId": 0,
+          "value": 1
+        },
+        {
+          "displayText": "Ladezustand",
+          "displayUnit": "%",
+          "editable": false,
+          "id": "stateOfChargePerc",
+          "name": "stateOfChargePerc",
+          "stepWidth": 1.0,
+          "type": "IntValue",
+          "unitId": 20529,
+          "value": 35
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "bufferTankSystemCategoryType",
+          "name": "bufferTankSystemCategoryType",
+          "type": "TextValue",
+          "value": "Single"
+        },
+        {
+          "displayText": "Hygiene Schichtspeicher",
+          "displayValue": "HygenicStratifiedStorage",
+          "editable": false,
+          "id": "buffer1ConfigurationType",
+          "name": "buffer1ConfigurationType",
+          "type": "StringValue",
+          "value": "HygenicStratifiedStorage"
+        },
+        {
+          "decimal": 1,
+          "displayText": "Fühler A",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "buffer1SensorBarSlotA",
+          "name": "buffer1SensorBarSlotA",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 60.0
+        },
+        {
+          "decimal": 1,
+          "displayText": "Fühler E",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "buffer1SensorBarSlotE",
+          "name": "buffer1SensorBarSlotE",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 40.0
+        },
+        {
+          "decimal": 1,
+          "displayText": "Fühler H",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "buffer1SensorBarSlotH",
+          "name": "buffer1SensorBarSlotH",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 35.0
+        },
+        {
+          "decimal": 1,
+          "displayText": "Fühler J",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "buffer1SensorBarSlotJ",
+          "name": "buffer1SensorBarSlotJ",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 30.0
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "buffer1SensorBarSlotAAvailable",
+          "name": "buffer1SensorBarSlotAAvailable",
+          "type": "BooleanValue",
+          "value": true
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "buffer1SensorBarSlotBAvailable",
+          "name": "buffer1SensorBarSlotBAvailable",
+          "type": "BooleanValue",
+          "value": false
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "buffer1SensorBarSlotCAvailable",
+          "name": "buffer1SensorBarSlotCAvailable",
+          "type": "BooleanValue",
+          "value": false
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "buffer1SensorBarSlotDAvailable",
+          "name": "buffer1SensorBarSlotDAvailable",
+          "type": "BooleanValue",
+          "value": false
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "buffer1SensorBarSlotEAvailable",
+          "name": "buffer1SensorBarSlotEAvailable",
+          "type": "BooleanValue",
+          "value": true
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "buffer1SensorBarSlotFAvailable",
+          "name": "buffer1SensorBarSlotFAvailable",
+          "type": "BooleanValue",
+          "value": false
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "buffer1SensorBarSlotGAvailable",
+          "name": "buffer1SensorBarSlotGAvailable",
+          "type": "BooleanValue",
+          "value": false
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "buffer1SensorBarSlotHAvailable",
+          "name": "buffer1SensorBarSlotHAvailable",
+          "type": "BooleanValue",
+          "value": true
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "buffer1SensorBarSlotIAvailable",
+          "name": "buffer1SensorBarSlotIAvailable",
+          "type": "BooleanValue",
+          "value": false
+        },
+        {
+          "displayText": "",
+          "editable": false,
+          "id": "buffer1SensorBarSlotJAvailable",
+          "name": "buffer1SensorBarSlotJAvailable",
+          "type": "BooleanValue",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "listView": [
+    {
+      "displayText": "Zustand",
+      "name": "stateView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "decimal": 1,
+          "displayText": "Fühler A",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "buffer1SensorBarSlotA",
+          "name": "buffer1SensorBarSlotA",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 60.0
+        },
+        {
+          "decimal": 1,
+          "displayText": "Fühler E",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "buffer1SensorBarSlotE",
+          "name": "buffer1SensorBarSlotE",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 40.0
+        },
+        {
+          "decimal": 1,
+          "displayText": "Fühler H",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "buffer1SensorBarSlotH",
+          "name": "buffer1SensorBarSlotH",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 35.0
+        },
+        {
+          "decimal": 1,
+          "displayText": "Fühler J",
+          "displayUnit": "°C",
+          "editable": false,
+          "id": "buffer1SensorBarSlotJ",
+          "name": "buffer1SensorBarSlotJ",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 30.0
+        },
+        {
+          "displayText": "Ladezustand",
+          "displayUnit": "%",
+          "editable": false,
+          "id": "stateOfChargePerc",
+          "name": "stateOfChargePerc",
+          "stepWidth": 1.0,
+          "type": "IntValue",
+          "unitId": 20529,
+          "value": 35
+        },
+        {
+          "displayText": "Ladeaktivität",
+          "editable": false,
+          "id": "loadingDirection",
+          "name": "loadingDirection",
+          "possibleValues": [
+            {
+              "value": 0,
+              "displayValue": "Keine Ladung",
+              "selectable": false
+            },
+            {
+              "value": 1,
+              "displayValue": "Beladen",
+              "selectable": false
+            },
+            {
+              "value": 2,
+              "displayValue": "Entladen",
+              "selectable": false
+            },
+            {
+              "value": 3,
+              "displayValue": "Be - und Entladen",
+              "selectable": false
+            }
+          ],
+          "type": "StringListValue",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "displayText": "Einstellungen",
+      "name": "setupView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Betriebsart Brauchwasser",
+          "editable": true,
+          "id": "dhwOperatingMode",
+          "name": "dhwOperatingMode",
+          "possibleValues": [
+            {
+              "value": 0,
+              "displayValue": "Aus",
+              "selectable": true
+            },
+            {
+              "value": 1,
+              "displayValue": "Automatik",
+              "selectable": true
+            },
+            {
+              "value": 2,
+              "displayValue": "Extraladen",
+              "selectable": true
+            }
+          ],
+          "type": "StringListValue",
+          "value": 1
+        },
+        {
+          "decimal": 1,
+          "defaultValue": 70.0,
+          "displayText": "Pufferspeicher Solltemperatur",
+          "displayUnit": "°C",
+          "editable": true,
+          "id": "dhwSetpointTempDegC",
+          "max": 100.0,
+          "min": 52.0,
+          "name": "dhwSetpointTempDegC",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 70.0
+        },
+        {
+          "decimal": 1,
+          "defaultValue": 55.0,
+          "displayText": "Pufferspeicher Nachladetemperatur",
+          "displayUnit": "°C",
+          "editable": true,
+          "id": "dhwDemandTriggerTempDegC",
+          "max": 71.0,
+          "min": 10.0,
+          "name": "dhwDemandTriggerTempDegC",
+          "stepWidth": 0.5,
+          "type": "NumberValue",
+          "unitId": 4408652,
+          "value": 45.0
+        }
+      ]
+    }
+  ],
+  "valueItems": {}
+}
