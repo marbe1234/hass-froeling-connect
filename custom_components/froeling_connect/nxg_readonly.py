@@ -1,7 +1,8 @@
 """Read-only support for GEN_NXG components.
 
 Uses the existing authenticated Session. No login data or tokens are stored here.
-Supports the observed boiler, heating-circuit and dual-buffer API schemas.
+Supports the observed boiler, heating-circuit, buffer, difference-control and
+fuel-handling (material storage/feed) API schemas.
 """
 from __future__ import annotations
 
@@ -9,10 +10,22 @@ import math
 from froeling import Component, Parameter
 
 BASE = "https://connect-api.froeling.com/fcs/v1.0/resources/user/{}/nxg/facility/{}/web"
-SUPPORTED = {"Boiler", "HeatingCircuit", "BufferTankSystemDual"}
+SUPPORTED = {
+    "Boiler", "HeatingCircuit", "BufferTankSystemDual", "BufferTankSystem",
+    "DifferenceControl", "MaterialStorage", "MaterialFeed",
+}
 DEFAULT_NAMES = {
     "Boiler": "Kessel", "HeatingCircuit": "Heizkreis",
-    "BufferTankSystemDual": "Dual Puffersystem",
+    "BufferTankSystemDual": "Dual Puffersystem", "BufferTankSystem": "Puffersystem",
+    "DifferenceControl": "Differenzregler", "MaterialStorage": "Brennstofflager",
+    "MaterialFeed": "Brennstoff Fördereinrichtung",
+}
+# Fields that are not measurements and must not become entities: input fields of the
+# portal's "fill/set stock" dialogs (they hold a -1 placeholder) and display flags that
+# only control how the portal draws a time label.
+NON_MEASUREMENT_FIELDS = {
+    "fillMaterialStorage", "setMaterialStorageRemainingStock",
+    "timeInformationShowWeekday", "timeInformationShowPointOfTime",
 }
 
 
@@ -41,7 +54,7 @@ def parse_parameters(data, session, facility_id):
         value = item.get("value")
         label = item.get("displayText") or item.get("displayFullQualifiedText")
         # Unlabelled flags describe the drawing, not user-facing measurements.
-        if not label or name == "componentName":
+        if not label or name == "componentName" or name in NON_MEASUREMENT_FIELDS:
             continue
         unit = item.get("displayUnit") or ""
         minimum = str(item["min"]) if "min" in item else None

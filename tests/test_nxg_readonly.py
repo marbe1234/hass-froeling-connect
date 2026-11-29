@@ -31,7 +31,7 @@ class FakeSession:
             return [
                 {"componentId": 101, "type": "Boiler", "valueItems": {
                     "componentName": {"value": "", "defaultValue": "Test boiler"}}},
-                {"componentId": 104, "type": "MaterialFeed"},
+                {"componentId": 104, "type": "SomethingUnknown"},
             ]
         return self.detail
 
@@ -81,6 +81,62 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(params["pump"].value, "1")
         self.assertIn("info", params)
         self.assertNotIn("time", params)
+
+
+class AdditionalComponentTests(unittest.TestCase):
+    def parse(self, name):
+        return nxg.parse_parameters(fixture(name), None, 9002)
+
+    def test_single_buffer(self):
+        params = self.parse("buffer_single")
+        by_name = {p.name: p for p in params.values()}
+        self.assertEqual(by_name["buffer1SensorBarSlotA"].value, 60.0)
+        self.assertEqual(by_name["stateOfChargePerc"].value, 35)
+        self.assertEqual(by_name["dhwDemandTriggerTempDegC"].value, 45.0)
+        self.assertEqual(by_name["loadingDirection"].string_list_key_values["3"], "Be - und Entladen")
+        # Unlabelled "slot available" flags, the schedule and the component name are skipped.
+        self.assertNotIn("buffer1SensorBarSlotAAvailable", by_name)
+        self.assertNotIn("dhwTimeScheduleAutomaticOperationTimeSchedule", by_name)
+        self.assertNotIn("componentName", by_name)
+
+    def test_difference_control(self):
+        by_name = {p.name: p for p in self.parse("difference_control").values()}
+        self.assertEqual(by_name["actualFeederTempDegC"].value, 55.0)
+        self.assertEqual(by_name["pumpFlowSetpointEffective"].value, 60)
+        self.assertEqual(by_name["pumpIsComponentActive"].value, "0")
+        self.assertIn("operatingMode", by_name)
+        self.assertIn("differentialControllerInformation", by_name)
+        self.assertNotIn("timeInformationPointOfTime", by_name)
+        self.assertNotIn("timeInformationShowWeekday", by_name)
+        self.assertNotIn("timeInformationShowPointOfTime", by_name)
+
+    def test_material_storage_skips_action_fields(self):
+        by_name = {p.name: p for p in self.parse("material_storage").values()}
+        self.assertEqual(by_name["materialStorageRemainingStockTon"].value, 3.25)
+        self.assertEqual(by_name["materialStorageRemainingStockTon"].unit, "t")
+        self.assertIn("materialStorageMinStock", by_name)
+        self.assertNotIn("fillMaterialStorage", by_name)
+        self.assertNotIn("setMaterialStorageRemainingStock", by_name)
+        self.assertNotIn("materialStorageConfigurationType", by_name)  # free-form string
+
+    def test_material_feed(self):
+        by_name = {p.name: p for p in self.parse("material_feed").values()}
+        self.assertEqual(by_name["materialConsumptionTon"].value, 0.42)
+        self.assertEqual(by_name["totalMaterialConsumptionTon"].value, 1.37)
+        self.assertEqual(by_name["cycloneSystemCycloneOperatingMode"].string_list_key_values["0"], "Automatik")
+        self.assertNotIn("cycloneSystemCycloneReleaseTimeScheduleTimeSchedule", by_name)
+
+    def test_all_new_components_are_read_only(self):
+        for name in ("buffer_single", "difference_control", "material_storage", "material_feed"):
+            for p in self.parse(name).values():
+                self.assertFalse(p.editable)
+                with self.assertRaises(NotImplementedError):
+                    asyncio.run(p.set_value(1))
+
+    def test_new_types_are_discovered(self):
+        for t in ("BufferTankSystem", "DifferenceControl", "MaterialStorage", "MaterialFeed"):
+            self.assertIn(t, nxg.SUPPORTED)
+            self.assertIn(t, nxg.DEFAULT_NAMES)
 
 
 class RequestTests(unittest.IsolatedAsyncioTestCase):

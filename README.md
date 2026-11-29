@@ -66,7 +66,8 @@ Most of these do not impact the functionality of the integration.
 
 GEN_NXG installations use a separate `/nxg/facility/.../web` API and nested
 `valueItems` in `topView`, `listView`, and `additionalView`. This integration
-supports the observed `Boiler`, `HeatingCircuit`, and `BufferTankSystemDual`
+supports the observed `Boiler`, `HeatingCircuit`, `BufferTankSystemDual`,
+`BufferTankSystem`, `DifferenceControl`, `MaterialStorage` and `MaterialFeed`
 component types. Other NXG components are deliberately skipped for now.
 
 The adapter reuses the existing authenticated Fröling Connect session. It exposes

@@ -1,0 +1,138 @@
+{
+  "componentType": "MaterialStorage",
+  "defaultName": "Sacksilo",
+  "displayName": "",
+  "displayType": "MaterialStorage",
+  "id": 106,
+  "topView": [
+    {
+      "displayText": "",
+      "name": "generalView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "defaultValue": "Sacksilo",
+          "displayText": "Komponenten-Name",
+          "editable": true,
+          "id": "componentName",
+          "maxLength": 25,
+          "minLength": 0,
+          "name": "componentName",
+          "type": "TextValue",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "infoView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "decimal": 2,
+          "displayText": "Brennstofflager Restbestand",
+          "displayUnit": "t",
+          "editable": false,
+          "id": "materialStorageRemainingStockTon",
+          "name": "materialStorageRemainingStockTon",
+          "stepWidth": 1.0,
+          "type": "NumberValue",
+          "unitId": 5723226,
+          "value": 3.25
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "pictureView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "",
+          "displayValue": "BagSilo",
+          "editable": false,
+          "id": "materialStorageConfigurationType",
+          "name": "materialStorageConfigurationType",
+          "type": "StringValue",
+          "value": "BagSilo"
+        }
+      ]
+    }
+  ],
+  "listView": [
+    {
+      "displayText": "Zustand",
+      "name": "stateView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "decimal": 2,
+          "displayText": "Brennstofflager Restbestand",
+          "displayUnit": "t",
+          "editable": false,
+          "id": "materialStorageRemainingStockTon",
+          "name": "materialStorageRemainingStockTon",
+          "stepWidth": 1.0,
+          "type": "NumberValue",
+          "unitId": 5723226,
+          "value": 3.25
+        }
+      ]
+    },
+    {
+      "displayText": "Einstellungen",
+      "name": "setupView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "decimal": 2,
+          "defaultValue": 0.0,
+          "displayText": "Brennstofflager Befüllen (wird zum Restbestand addiert)",
+          "displayUnit": "t",
+          "editable": true,
+          "id": "fillMaterialStorage",
+          "isInvalid": true,
+          "max": 100.0,
+          "min": 0.0,
+          "name": "fillMaterialStorage",
+          "stepWidth": 0.01,
+          "type": "NumberValue",
+          "unitId": 5723226,
+          "value": -1.0
+        },
+        {
+          "decimal": 2,
+          "defaultValue": 0.0,
+          "displayText": "Brennstofflager Restbestand setzen",
+          "displayUnit": "t",
+          "editable": true,
+          "id": "setMaterialStorageRemainingStock",
+          "isInvalid": true,
+          "max": 100.0,
+          "min": 0.0,
+          "name": "setMaterialStorageRemainingStock",
+          "stepWidth": 0.01,
+          "type": "NumberValue",
+          "unitId": 5723226,
+          "value": -1.0
+        },
+        {
+          "decimal": 2,
+          "defaultValue": 0.0,
+          "displayText": "Brennstofflager Mindestbestand",
+          "displayUnit": "t",
+          "editable": true,
+          "id": "materialStorageMinStock",
+          "max": 100.0,
+          "min": 0.0,
+          "name": "materialStorageMinStock",
+          "stepWidth": 0.01,
+          "type": "NumberValue",
+          "unitId": 5723226,
+          "value": 0.5
+        }
+      ]
+    }
+  ],
+  "valueItems": {}
+}

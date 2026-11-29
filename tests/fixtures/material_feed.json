@@ -1,0 +1,135 @@
+{
+  "componentType": "MaterialFeed",
+  "defaultName": "Brennstoff Fördereinrichtung",
+  "displayName": "",
+  "displayType": "MaterialFeed",
+  "id": 104,
+  "topView": [
+    {
+      "displayText": "",
+      "name": "generalView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "defaultValue": "Brennstoff Fördereinrichtung",
+          "displayText": "Komponenten-Name",
+          "editable": true,
+          "id": "componentName",
+          "maxLength": 25,
+          "minLength": 0,
+          "name": "componentName",
+          "type": "TextValue",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "configView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Betriebsart",
+          "editable": true,
+          "id": "cycloneSystemCycloneOperatingMode",
+          "name": "cycloneSystemCycloneOperatingMode",
+          "possibleValues": [
+            {
+              "value": 0,
+              "displayValue": "Automatik",
+              "selectable": true
+            },
+            {
+              "value": 1,
+              "displayValue": "Aus",
+              "selectable": true
+            },
+            {
+              "value": 2,
+              "displayValue": "Vorratsbehälter befüllen",
+              "selectable": true
+            }
+          ],
+          "type": "StringListValue",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "displayText": "",
+      "name": "pictureView",
+      "valueListEmpty": true,
+      "valueItems": []
+    },
+    {
+      "displayText": "",
+      "name": "timeScheduleView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "displayText": "Freigabe Zeitfenster",
+          "editable": true,
+          "id": "cycloneSystemCycloneReleaseTimeScheduleTimeSchedule",
+          "name": "cycloneSystemCycloneReleaseTimeScheduleTimeSchedule",
+          "type": "TimeScheduleValue",
+          "value": {
+            "timeFrames": [
+              {
+                "startTime": {
+                  "weekday": 1,
+                  "hour": 8,
+                  "min": 0
+                },
+                "endTime": {
+                  "weekday": 1,
+                  "hour": 18,
+                  "min": 0
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "listView": [
+    {
+      "displayText": "Zustand",
+      "name": "stateView",
+      "valueListEmpty": false,
+      "valueItems": [
+        {
+          "decimal": 2,
+          "displayText": "Brennstoffverbrauch",
+          "displayUnit": "t",
+          "editable": false,
+          "id": "materialConsumptionTon",
+          "name": "materialConsumptionTon",
+          "stepWidth": 1.0,
+          "type": "NumberValue",
+          "unitId": 5723226,
+          "value": 0.42
+        },
+        {
+          "decimal": 2,
+          "displayText": "Brennstoffverbrauch Gesamt",
+          "displayUnit": "t",
+          "editable": false,
+          "id": "totalMaterialConsumptionTon",
+          "name": "totalMaterialConsumptionTon",
+          "stepWidth": 1.0,
+          "type": "NumberValue",
+          "unitId": 5723226,
+          "value": 1.37
+        }
+      ]
+    },
+    {
+      "displayText": "Einstellungen",
+      "name": "setupView",
+      "valueListEmpty": true,
+      "valueItems": []
+    }
+  ],
+  "valueItems": {}
+}
